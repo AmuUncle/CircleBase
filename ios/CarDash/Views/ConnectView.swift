@@ -19,6 +19,14 @@ struct ConnectView: View {
             Text(ble.status)
                 .font(.headline)
 
+            // Diagnostic: total peripherals seen in the current scan. If this
+            // climbs but the list stays empty, the name filter is the issue;
+            // if it stays 0, CoreBluetooth itself isn't discovering anything.
+            if ble.seenCount > 0 && ble.discovered.isEmpty {
+                Text("已扫到 \(ble.seenCount) 个设备，但都不是圆屏")
+                    .font(.caption).foregroundColor(.orange)
+            }
+
             if ble.discovered.isEmpty {
                 Button("扫描圆屏") { ble.startScan() }
                     .buttonStyle(.borderedProminent)
