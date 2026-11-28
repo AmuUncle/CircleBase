@@ -1,7 +1,8 @@
 name: iOS Build
 
 # 只编译、产出未签名 IPA，不发布 Release；用于在 GitHub 上验证 iOS 端改动。
-# 仿 New-MotoNav-1.75C 的 ios-build.yml，但 CircleBase 无第三方依赖：
+# 工程由 gen_pbxproj.py 生成，只有 project.pbxproj、没有 shared scheme，
+# 所以 CI 上用 -target（而非 -scheme）驱动构建。CarDash 无第三方依赖：
 # 不装 CocoaPods、无 cover 自测、用 -project（非 -workspace）。
 on:
   workflow_dispatch:
@@ -35,8 +36,8 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild \
-            -project ios/CircleBase.xcodeproj \
-            -scheme CircleBase \
+            -project ios/CarDash.xcodeproj \
+            -target CarDash \
             -destination 'generic/platform=iOS' \
             -configuration Release \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
@@ -46,21 +47,27 @@ jobs:
       - name: Package unsigned IPA
         run: |
           set -euo pipefail
-          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/CircleBase.app"
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/CarDash.app"
+          if [ ! -d "$APP" ]; then
+            echo "::error::App bundle not found: $APP"
+            find "$RUNNER_TEMP/DerivedData/Build/Products" -maxdepth 3 -name '*.app' -print
+            exit 1
+          fi
           VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Info.plist")
           STAGE="$RUNNER_TEMP/Payload"
           mkdir -p "$STAGE/Payload"
-          ditto "$APP" "$STAGE/Payload/CircleBase.app"
+          ditto "$APP" "$STAGE/Payload/CarDash.app"
           find "$STAGE" -name _CodeSignature -type d -prune -exec rm -rf {} +
           find "$STAGE" -name embedded.mobileprovision -delete
-          xcrun strip -S "$STAGE/Payload/CircleBase.app/CircleBase"
+          BIN="$STAGE/Payload/CarDash.app/CarDash"
+          if [ -f "$BIN" ]; then xcrun strip -S "$BIN"; fi
           mkdir -p "$GITHUB_WORKSPACE/output/ios"
-          (cd "$STAGE" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/output/ios/CircleBase-$VERSION-unsigned.ipa" Payload)
-          (cd "$GITHUB_WORKSPACE/output/ios" && shasum -a 256 "CircleBase-$VERSION-unsigned.ipa" > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          (cd "$STAGE" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/output/ios/CarDash-$VERSION-unsigned.ipa" Payload)
+          (cd "$GITHUB_WORKSPACE/output/ios" && shasum -a 256 "CarDash-$VERSION-unsigned.ipa" > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
       - uses: actions/upload-artifact@v4
         with:
-          name: CircleBase-unsigned-ipa
+          name: CarDash-unsigned-ipa
           path: |
             output/ios/*.ipa
             output/ios/SHA256SUMS.txt

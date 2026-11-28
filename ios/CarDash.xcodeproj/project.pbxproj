@@ -1,0 +1,315 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		159B7059C47F4F54BD6B6900 /* CarDashApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 710A63C4C4DA4E908906CFCA /* CarDashApp.swift */; };
+		6A8F341756614E4CAAEC6DD8 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0CE3DD761CB4FC6A30B5315 /* Config.swift */; };
+		58E943BD69224EAE825FB733 /* Geo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E38AFDE0ED04CA69911E7A7 /* Geo.swift */; };
+		F9B01378FB81400E9EB95E3B /* BleLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0734F830F5643C4BE627B4B /* BleLink.swift */; };
+		42981EBD5D6B4A1895E16BB8 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529A4AB351B5461A9F728497 /* LocationService.swift */; };
+		7196716D5B584C618BFE5CD6 /* AmapService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81D048C2586640EC9CC242DD /* AmapService.swift */; };
+		71C0AEDEA95F47AC820CBADD /* MapImageSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9028BF93797C446FB10F7C37 /* MapImageSource.swift */; };
+		F7FC877CD74D47C1B51D5580 /* RasterEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E20CB3E83074D30AEFC464C /* RasterEncoder.swift */; };
+		9F9C66617BB242C8BB67E68A /* MapFeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E7B9D1062343BFA8300454 /* MapFeeder.swift */; };
+		15B28353896246BE8E0E298B /* CruiseController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6773D850FAE040928DE98AC4 /* CruiseController.swift */; };
+		B80F6EA482CA4CDC9B26E5CE /* Placeholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BF71AF809794F428389DEBC /* Placeholder.swift */; };
+		01A7B0B8E2E047F9BC818685 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76EB574A1CA437F9AD0F49F /* ContentView.swift */; };
+		A387F87141AE4227B9C23F70 /* CruiseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B80B32CBD754DA6B333B1DF /* CruiseView.swift */; };
+		76146E9974D140FAA29CAB4D /* ConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0643B97A711D49E990C45F78 /* ConnectView.swift */; };
+		18D519DCEC4440B089A6ED6A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D968734E0B64FBF943FCC45 /* SettingsView.swift */; };
+		6F916E34877E4AFCB38CBE9E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2DE0D38F8F2845E89040E600 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		9E262D11BA2D4E59BF2FF090 /* CarDash.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarDash.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		710A63C4C4DA4E908906CFCA /* CarDashApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarDashApp.swift; sourceTree = "<group>"; };
+		A0CE3DD761CB4FC6A30B5315 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		5E38AFDE0ED04CA69911E7A7 /* Geo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/Geo.swift; sourceTree = "<group>"; };
+		A0734F830F5643C4BE627B4B /* BleLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/BleLink.swift; sourceTree = "<group>"; };
+		529A4AB351B5461A9F728497 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/LocationService.swift; sourceTree = "<group>"; };
+		81D048C2586640EC9CC242DD /* AmapService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/AmapService.swift; sourceTree = "<group>"; };
+		9028BF93797C446FB10F7C37 /* MapImageSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/MapImageSource.swift; sourceTree = "<group>"; };
+		4E20CB3E83074D30AEFC464C /* RasterEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/RasterEncoder.swift; sourceTree = "<group>"; };
+		00E7B9D1062343BFA8300454 /* MapFeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/MapFeeder.swift; sourceTree = "<group>"; };
+		6773D850FAE040928DE98AC4 /* CruiseController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Core/CruiseController.swift; sourceTree = "<group>"; };
+		0BF71AF809794F428389DEBC /* Placeholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Placeholder.swift; sourceTree = "<group>"; };
+		F76EB574A1CA437F9AD0F49F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ContentView.swift; sourceTree = "<group>"; };
+		3B80B32CBD754DA6B333B1DF /* CruiseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/CruiseView.swift; sourceTree = "<group>"; };
+		0643B97A711D49E990C45F78 /* ConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ConnectView.swift; sourceTree = "<group>"; };
+		0D968734E0B64FBF943FCC45 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SettingsView.swift; sourceTree = "<group>"; };
+		24D0D2BC80CA41FE9AD119BC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2DE0D38F8F2845E89040E600 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0C893F4CD9EC487C8B72E56C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D404AFB1108F4C4E861D8F46 = {
+			isa = PBXGroup;
+			children = (
+				6EF5554C59A24437AFC154E9 /* CarDash */,
+				C1FEEDB3378F45D7B988D602 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6EF5554C59A24437AFC154E9 /* CarDash */ = {
+			isa = PBXGroup;
+			children = (
+				710A63C4C4DA4E908906CFCA /* CarDashApp.swift */,
+				A0CE3DD761CB4FC6A30B5315 /* Config.swift */,
+				5E38AFDE0ED04CA69911E7A7 /* Geo.swift */,
+				A0734F830F5643C4BE627B4B /* BleLink.swift */,
+				529A4AB351B5461A9F728497 /* LocationService.swift */,
+				81D048C2586640EC9CC242DD /* AmapService.swift */,
+				9028BF93797C446FB10F7C37 /* MapImageSource.swift */,
+				4E20CB3E83074D30AEFC464C /* RasterEncoder.swift */,
+				00E7B9D1062343BFA8300454 /* MapFeeder.swift */,
+				6773D850FAE040928DE98AC4 /* CruiseController.swift */,
+				0BF71AF809794F428389DEBC /* Placeholder.swift */,
+				F76EB574A1CA437F9AD0F49F /* ContentView.swift */,
+				3B80B32CBD754DA6B333B1DF /* CruiseView.swift */,
+				0643B97A711D49E990C45F78 /* ConnectView.swift */,
+				0D968734E0B64FBF943FCC45 /* SettingsView.swift */,
+				2DE0D38F8F2845E89040E600 /* Assets.xcassets */,
+				24D0D2BC80CA41FE9AD119BC /* Info.plist */,
+			);
+			path = CarDash;
+			sourceTree = "<group>";
+		};
+		C1FEEDB3378F45D7B988D602 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9E262D11BA2D4E59BF2FF090 /* CarDash.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BA39A845F6EA41259E01499C /* CarDash */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7544D9175C4E46B7809F66F2 /* Build configuration list for PBXNativeTarget "CarDash" */;
+			buildPhases = (
+				38DEA0367C7644F390471013 /* Sources */,
+				0C893F4CD9EC487C8B72E56C /* Frameworks */,
+				193030DC443243F49760E2C0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CarDash;
+			productName = CarDash;
+			productReference = 9E262D11BA2D4E59BF2FF090 /* CarDash.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D674FF4041D8414DA740B2F1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					BA39A845F6EA41259E01499C = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 970805C769774C588F672AB9 /* Build configuration list for PBXProject "CarDash" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D404AFB1108F4C4E861D8F46;
+			productRefGroup = C1FEEDB3378F45D7B988D602 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BA39A845F6EA41259E01499C /* CarDash */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		193030DC443243F49760E2C0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F916E34877E4AFCB38CBE9E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		38DEA0367C7644F390471013 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				159B7059C47F4F54BD6B6900 /* CarDashApp.swift in Sources */,
+				6A8F341756614E4CAAEC6DD8 /* Config.swift in Sources */,
+				58E943BD69224EAE825FB733 /* Geo.swift in Sources */,
+				F9B01378FB81400E9EB95E3B /* BleLink.swift in Sources */,
+				42981EBD5D6B4A1895E16BB8 /* LocationService.swift in Sources */,
+				7196716D5B584C618BFE5CD6 /* AmapService.swift in Sources */,
+				71C0AEDEA95F47AC820CBADD /* MapImageSource.swift in Sources */,
+				F7FC877CD74D47C1B51D5580 /* RasterEncoder.swift in Sources */,
+				9F9C66617BB242C8BB67E68A /* MapFeeder.swift in Sources */,
+				15B28353896246BE8E0E298B /* CruiseController.swift in Sources */,
+				B80F6EA482CA4CDC9B26E5CE /* Placeholder.swift in Sources */,
+				01A7B0B8E2E047F9BC818685 /* ContentView.swift in Sources */,
+				A387F87141AE4227B9C23F70 /* CruiseView.swift in Sources */,
+				76146E9974D140FAA29CAB4D /* ConnectView.swift in Sources */,
+				18D519DCEC4440B089A6ED6A /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0F949E3AD79B42869C11B8BF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			ALWAYS_SEARCH_USER_PATHS = NO;
+			ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+			CLANG_ENABLE_MODULES = YES;
+			CLANG_ENABLE_OBJC_ARC = YES;
+			CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+			CLANG_WARN_BOOL_CONVERSION = YES;
+			CLANG_WARN_COMMA = YES;
+			CLANG_WARN_CONSTANT_CONVERSION = YES;
+			CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+			CLANG_WARN_EMPTY_BODY = YES;
+			CLANG_WARN_ENUM_CONVERSION = YES;
+			CLANG_WARN_INT_CONVERSION = YES;
+			CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+			CLANG_WARN_UNREACHABLE_CODE = YES;
+			CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+			ENABLE_STRICT_OBJC_MSGSEND = YES;
+			ENABLE_TESTABILITY = YES;
+			GCC_C_LANGUAGE_STANDARD = gnu17;
+			GCC_NO_COMMON_BLOCKS = YES;
+			GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+			GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+			GCC_WARN_UNDECLARED_SELECTOR = YES;
+			GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+			GCC_WARN_UNUSED_FUNCTION = YES;
+			GCC_WARN_UNUSED_VARIABLE = YES;
+			IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+			LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+			MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+			MTL_FAST_MATH = YES;
+			ONLY_ACTIVE_ARCH = YES;
+			SDKROOT = iphoneos;
+			SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		2C045F73901643428DC17C2A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			ALWAYS_SEARCH_USER_PATHS = NO;
+			ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+			CLANG_ENABLE_MODULES = YES;
+			CLANG_ENABLE_OBJC_ARC = YES;
+			COPY_PHASE_STRIP = NO;
+			ENABLE_NS_ASSERTIONS = NO;
+			GCC_C_LANGUAGE_STANDARD = gnu17;
+			GCC_NO_COMMON_BLOCKS = YES;
+			IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+			MTL_ENABLE_DEBUG_INFO = NO;
+			MTL_FAST_MATH = YES;
+			SDKROOT = iphoneos;
+			SWIFT_COMPILATION_MODE = wholemodule;
+			VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		83A1438E8FB14102A8DABE6B = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			CODE_SIGN_STYLE = Automatic;
+			CURRENT_PROJECT_VERSION = 1;
+			GENERATE_INFOPLIST_FILE = NO;
+			INFOPLIST_FILE = CarDash/Info.plist;
+			LD_RUNPATH_SEARCH_PATHS = (
+				"$(inherited)",
+				"@executable_path/Frameworks",
+			);
+			MARKETING_VERSION = 1.0;
+			PRODUCT_BUNDLE_IDENTIFIER = com.cardash.app;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			SWIFT_EMIT_LOC_STRINGS = YES;
+			SWIFT_VERSION = 5.0;
+			TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F6F517BA7450420392EF094A = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			CODE_SIGN_STYLE = Automatic;
+			CURRENT_PROJECT_VERSION = 1;
+			GENERATE_INFOPLIST_FILE = NO;
+			INFOPLIST_FILE = CarDash/Info.plist;
+			LD_RUNPATH_SEARCH_PATHS = (
+				"$(inherited)",
+				"@executable_path/Frameworks",
+			);
+			MARKETING_VERSION = 1.0;
+			PRODUCT_BUNDLE_IDENTIFIER = com.cardash.app;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			SWIFT_EMIT_LOC_STRINGS = YES;
+			SWIFT_VERSION = 5.0;
+			TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		970805C769774C588F672AB9 /* Build configuration list for PBXProject "CarDash" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0F949E3AD79B42869C11B8BF /* Debug */,
+				2C045F73901643428DC17C2A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7544D9175C4E46B7809F66F2 /* Build configuration list for PBXNativeTarget "CarDash" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83A1438E8FB14102A8DABE6B /* Debug */,
+				F6F517BA7450420392EF094A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D674FF4041D8414DA740B2F1 /* Project object */;
+}
