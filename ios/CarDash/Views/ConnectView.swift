@@ -27,19 +27,13 @@ struct ConnectView: View {
                     .font(.caption).foregroundColor(.orange)
             }
 
-            if ble.discovered.isEmpty {
-                Button("扫描圆屏") { ble.startScan() }
-                    .buttonStyle(.borderedProminent)
-            } else {
-                VStack(spacing: 8) {
-                    ForEach(ble.discovered, id: \.identifier) { p in
-                        Button(p.name ?? Config.deviceName) {
-                            ble.connect(p)
-                        }
-                        .buttonStyle(.bordered)
-                    }
-                }
+            // Connection is fully automatic (MotoNav-style): scan is filtered by
+            // the NUS service UUID and the first match is attached instantly, so
+            // there is no manual device picker here — just a retry entry point.
+            Button(ble.discovered.isEmpty ? "扫描圆屏" : "重新连接") {
+                ble.connect()
             }
+            .buttonStyle(.borderedProminent)
 
             Text("打开圆屏后会自动广播 · 需在系统弹窗输入屏幕上的 6 位配对码")
                 .font(.caption).foregroundColor(.secondary)
