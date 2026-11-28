@@ -2,7 +2,8 @@ name: iOS Build
 
 # 只编译、产出未签名 IPA，不发布 Release；用于在 GitHub 上验证 iOS 端改动。
 # 工程由 gen_pbxproj.py 生成，只有 project.pbxproj、没有 shared scheme，
-# 所以 CI 上用 -target（而非 -scheme）驱动构建。CarDash 无第三方依赖：
+# 所以 CI 上用 -target（而非 -scheme）驱动构建。由于 -derivedDataPath 必须
+# 配合 -scheme，这里改用 SYMROOT/OBJROOT 指定产物目录。CarDash 无第三方依赖：
 # 不装 CocoaPods、无 cover 自测、用 -project（非 -workspace）。
 on:
   workflow_dispatch:
@@ -40,19 +41,20 @@ jobs:
             -target CarDash \
             -destination 'generic/platform=iOS' \
             -configuration Release \
-            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            SYMROOT="$RUNNER_TEMP/Build" OBJROOT="$RUNNER_TEMP/Build/Intermediates" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= \
             build
 
       - name: Package unsigned IPA
         run: |
           set -euo pipefail
-          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/CarDash.app"
-          if [ ! -d "$APP" ]; then
-            echo "::error::App bundle not found: $APP"
-            find "$RUNNER_TEMP/DerivedData/Build/Products" -maxdepth 3 -name '*.app' -print
+          APP=$(find "$RUNNER_TEMP/Build" -type d -name 'CarDash.app' -print -quit)
+          if [ -z "$APP" ]; then
+            echo "::error::CarDash.app not found under $RUNNER_TEMP/Build"
+            find "$RUNNER_TEMP/Build" -maxdepth 4 -name '*.app' -print || true
             exit 1
           fi
+          echo "Found app: $APP"
           VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Info.plist")
           STAGE="$RUNNER_TEMP/Payload"
           mkdir -p "$STAGE/Payload"
