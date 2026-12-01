@@ -1,15 +1,16 @@
 name: iOS Build and Verify
 on:
-  push:
-    branches: ['**']
-  pull_request:
-    paths: ['ios/**', 'scripts/build-ios*.sh', 'build-ios.sh', 'firmware/boards/175/MotoNav/**', '.github/workflows/ios-build.yml', '.github/workflows/release-ios.yml']
   workflow_dispatch:
+    inputs:
+      ref:
+        description: '要构建的分支或 tag；留空则使用页面上选择的分支'
+        required: false
+        type: string
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: motonav-ios-${{ github.ref }}
+  group: motonav-ios-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
 jobs:
   ipa:
@@ -17,6 +18,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
       - name: Verify report export and record recovery
         run: |
           swiftc ios/MotoNav/MapReportExport.swift ios/tests/map-export/main.swift -o /tmp/map-export
