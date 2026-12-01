@@ -1,10 +1,9 @@
 name: iOS Build and Verify
 on:
   push:
-    branches: [main]
-    paths: ['ios/**', 'scripts/build-ios*.sh', 'build-ios.sh', 'firmware/boards/175/MotoNav/**', '.github/workflows/release-ios.yml']
+    branches: ['**']
   pull_request:
-    paths: ['ios/**', 'scripts/build-ios*.sh', 'build-ios.sh', 'firmware/boards/175/MotoNav/**', '.github/workflows/release-ios.yml']
+    paths: ['ios/**', 'scripts/build-ios*.sh', 'build-ios.sh', 'firmware/boards/175/MotoNav/**', '.github/workflows/ios-build.yml', '.github/workflows/release-ios.yml']
   workflow_dispatch:
 permissions:
   contents: read
