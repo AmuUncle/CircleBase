@@ -24,13 +24,17 @@ jobs:
       - name: Verify map transport and published receiver
         run: |
           set -euo pipefail
-          cmp ios/tests/building-continuity/fixture/RasterBuildingCarry.h firmware/boards/175/MotoNav/RasterBuildingCarry.h
-          cmp ios/tests/building-continuity/fixture/RasterContinuity.h firmware/boards/175/MotoNav/RasterContinuity.h
-          cmp ios/tests/building-continuity/fixture/src/map/RasterDecoder.h firmware/boards/175/MotoNav/src/map/RasterDecoder.h
+          if [ -d firmware/boards/175/MotoNav ]; then
+            cmp ios/tests/building-continuity/fixture/RasterBuildingCarry.h firmware/boards/175/MotoNav/RasterBuildingCarry.h
+            cmp ios/tests/building-continuity/fixture/RasterContinuity.h firmware/boards/175/MotoNav/RasterContinuity.h
+            cmp ios/tests/building-continuity/fixture/src/map/RasterDecoder.h firmware/boards/175/MotoNav/src/map/RasterDecoder.h
+            clang++ -std=c++17 ios/tests/map-wire/receiver.cpp -o /tmp/bulk-receiver
+            /tmp/bulk-receiver
+          else
+            echo 'SKIP firmware cross-check and published receiver test: firmware source is not vendored in this repository'
+          fi
           swiftc -O ios/MotoNav/MapGeo.swift ios/MotoNav/RasterProcessing.swift ios/MotoNav/BleBulkWriteQueue.swift ios/MotoNav/BleWritePacer.swift ios/tests/map-wire/main.swift -o /tmp/map-wire
           /tmp/map-wire
-          clang++ -std=c++17 ios/tests/map-wire/receiver.cpp -o /tmp/bulk-receiver
-          /tmp/bulk-receiver
           clang++ -std=c++17 -O2 ios/tests/building-continuity/main.cpp -o /tmp/building-continuity
           /tmp/building-continuity
       - uses: actions/cache/restore@v4
@@ -93,7 +97,11 @@ jobs:
       - name: Package matching iOS source
         run: |
           set -euo pipefail
-          git archive --format=zip --prefix=MotoNav/ -o output/ios/MotoNav-iOS-0.16.2-build16-Source.zip HEAD ios firmware/boards/175 build-ios.sh scripts/build-ios-ipa.sh .github/workflows/release-ios.yml LICENSE.md licenses
+          ARCHIVE_PATHS=(ios build-ios.sh scripts/build-ios-ipa.sh .github/workflows/ios-build.yml)
+          if [ -f LICENSE.md ]; then ARCHIVE_PATHS+=(LICENSE.md); fi
+          if [ -d licenses ]; then ARCHIVE_PATHS+=(licenses); fi
+          if [ -d firmware/boards/175 ]; then ARCHIVE_PATHS+=(firmware/boards/175); fi
+          git archive --format=zip --prefix=MotoNav/ -o output/ios/MotoNav-iOS-0.16.2-build16-Source.zip HEAD "${ARCHIVE_PATHS[@]}"
           (cd output/ios && shasum -a 256 *.ipa *.zip > SHA256SUMS.txt)
       - name: Verify icon and identify artifact
         id: package
