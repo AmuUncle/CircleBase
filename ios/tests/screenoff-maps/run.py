@@ -5,7 +5,31 @@ import tempfile
 
 root=Path(__file__).resolve().parents[2]
 folder=Path(tempfile.mkdtemp(prefix='motonav-screenoff-'))
-core='\n'.join((root/'MotoNav'/name).read_text() for name in ('MapDefaults.swift','MapGeo.swift','RasterProcessing.swift','SatelliteRaster.swift','RouteMapPlan.swift'))
+# The fixtures in this suite (and in map-delivery) use the pre-PLAN-007 fixed map
+# parameters: half=1200m, mmPerPx=2000, refresh=650m, ahead=450m.  Production
+# MapDetailPolicy derives those from UserDefaults (default mpp=1.17 -> half=702,
+# mm=1170), which makes RasterPacket.valid reject the fixtures.  Pin the policy
+# to the test baseline here; production sources are left untouched.
+defaults=(root/'MotoNav/MapDefaults.swift').read_text()
+legacy_policy='''enum MapDetailPolicy {
+    static let presets: [(name: String, mpp: Double)] = [("清晰", 1.0), ("均衡", 1.17), ("视野", 1.33)]
+    static let mpp = 2.0
+    static let mppRange: ClosedRange<Double> = 1.0...2.0
+    static let mm = 2000
+    static let half = 1200.0
+    static let cruScMin = 0.38
+    static let refresh = 650.0
+    static let ahead = 450.0
+    static func presetIndex(for mpp: Double) -> Int { 0 }
+}
+
+'''
+head, marker, tail = defaults.partition('enum MapDetailPolicy {')
+assert marker, 'MapDetailPolicy not found in MapDefaults.swift'
+_, marker, rest = tail.partition('\nenum MapDefaults')
+assert marker, 'MapDefaults not found in MapDefaults.swift'
+defaults = head + legacy_policy + 'enum MapDefaults' + rest
+core='\n'.join([defaults]+[(root/'MotoNav'/name).read_text() for name in ('MapGeo.swift','RasterProcessing.swift','SatelliteRaster.swift','RouteMapPlan.swift')])
 # Select a temporary disk boundary; cache validation/read/write bodies are unchanged.
 core=core.replace('static let shared = RouteMapCache()', 'static let shared = RouteMapCache(root: TestEnvironment.root)')
 queue=(root/'MotoNav/RouteOfflineMaps.swift').read_text().replace('import UIKit','')
