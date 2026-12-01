@@ -5,7 +5,7 @@ import tempfile
 
 root=Path(__file__).resolve().parents[2]
 folder=Path(tempfile.mkdtemp(prefix='motonav-screenoff-'))
-core='\n'.join((root/'MotoNav'/name).read_text() for name in ('MapGeo.swift','RasterProcessing.swift','SatelliteRaster.swift','RouteMapPlan.swift'))
+core='\n'.join((root/'MotoNav'/name).read_text() for name in ('MapDefaults.swift','MapGeo.swift','RasterProcessing.swift','SatelliteRaster.swift','RouteMapPlan.swift'))
 # Select a temporary disk boundary; cache validation/read/write bodies are unchanged.
 core=core.replace('static let shared = RouteMapCache()', 'static let shared = RouteMapCache(root: TestEnvironment.root)')
 queue=(root/'MotoNav/RouteOfflineMaps.swift').read_text().replace('import UIKit','')
